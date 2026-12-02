@@ -32,3 +32,9 @@ set_target_properties(seifenhaut PROPERTIES
     WIN32_EXECUTABLE ON
     MACOSX_BUNDLE ON
 )
+
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(seifenhaut_verify tests/verify.cpp src/SoapFilm.cpp)
+    add_test(NAME soap_film COMMAND seifenhaut_verify)
+endif()

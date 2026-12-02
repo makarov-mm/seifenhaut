@@ -1,8 +1,9 @@
 // Headless verification of the SoapFilm solver against the analytic catenoid.
-// Build:  g++ -O2 -std=c++17 -I../src verify.cpp ../src/SoapFilm.cpp -o verify
+// Run with CTest after building the seifenhaut_verify target.
 #include "../src/Catenoid.h"
 #include "../src/SoapFilm.h"
 #include <cmath>
+#include <numbers>
 #include <cstdio>
 
 static int failures = 0;
@@ -68,9 +69,9 @@ int main() {
         std::printf("\nPost-collapse (Goldschmidt) state:\n");
         std::printf("  patches       = %zu\n", film.patches().size());
         std::printf("  total area    = %.6f  (2*pi = %.6f, rel err %.2e)\n",
-                    A, 2 * M_PI, std::fabs(A - 2 * M_PI) / (2 * M_PI));
+                    A, 2 * std::numbers::pi, std::fabs(A - 2 * std::numbers::pi) / (2 * std::numbers::pi));
         check(film.patches().size() == 2, "two separate films after pinch");
-        check(std::fabs(A - 2 * M_PI) / (2 * M_PI) < 5e-3,
+        check(std::fabs(A - 2 * std::numbers::pi) / (2 * std::numbers::pi) < 5e-3,
               "halves flatten to disks (area -> 2*pi*R^2)");
 
         // Flatness: every vertex of each half must end up in its wire ring
